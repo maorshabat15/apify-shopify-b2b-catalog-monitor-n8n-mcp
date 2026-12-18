@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "apify-shopify-b2b-catalog-monitor": {
+      "url": "https://mcp.apify.com/?actors=maor-data-labs/shopify-b2b-catalog-monitor",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    },
+    "apify-shopify-b2b-catalog-monitor-local": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "maor-data-labs/shopify-b2b-catalog-monitor"
+      ],
+      "env": {
+        "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}
