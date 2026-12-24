@@ -4,6 +4,41 @@
 
 Monitor competitor Shopify stores at scale: prices, compare-at discounts, SKUs, variants and stock from the public /products.json feed, with run-over-run price change flags.
 
+<!-- why:start -->
+## Built for catalog and price monitoring
+
+| What a catalog feed needs | What happens here |
+|---|---|
+| Direct JSON, not page scraping | Reads the store's own `/products.json`, up to 250 products per request. No browser to start and no HTML to parse. |
+| A price you know before the run | You pay per result, and `maxItems` caps the whole run (`maxItemsPerStore` caps each store). |
+| A schema that stays put | One fixed schema with numeric prices, currency and `scrapedAt`, in product or variant mode. |
+| Many stores in one run | A site that is not a Shopify store, or hides its feed, is skipped with a warning in the log and the other stores continue. |
+
+**What it does not do:** It reads the public product feed, so it cannot see sales volume or exact stock counts.
+
+### Copy and paste: Claude (MCP)
+
+```bash
+claude mcp add --transport http apify "https://mcp.apify.com/?actors=maor-data-labs/shopify-b2b-catalog-monitor" --header "Authorization: Bearer YOUR_APIFY_TOKEN"
+```
+
+Then ask: *"Run maor-data-labs/shopify-b2b-catalog-monitor on these Shopify stores and give me a table."*
+
+### Copy and paste: n8n
+
+HTTP Request node, method `POST`, header `Authorization: Bearer YOUR_APIFY_TOKEN`, JSON body = the Actor input:
+
+```text
+https://api.apify.com/v2/acts/maor-data-labs~shopify-b2b-catalog-monitor/run-sync-get-dataset-items
+```
+
+Ready workflow file: [n8n-workflow.json](https://github.com/maorshabat15/apify-shopify-b2b-catalog-monitor-n8n-mcp/blob/main/n8n-workflow.json)
+
+### Free sample: 25 rows from your own target
+
+[Ask for a free sample](https://github.com/maorshabat15/apify-shopify-b2b-catalog-monitor-n8n-mcp/issues/new?title=Free+25-row+sample&body=Target%3A%20) with the public site or search term you care about. You get up to 25 live rows as CSV. The request is public, so leave out private details.
+<!-- why:end -->
+
 This repository holds ready-made integrations for the Apify Actor
 [`maor-data-labs/shopify-b2b-catalog-monitor`](https://apify.com/maor-data-labs/shopify-b2b-catalog-monitor), so you can push its data into **n8n, Make (Integromat), Clay, Google
 Sheets, Zapier** or any **AI agent over MCP** without writing a scraper.
